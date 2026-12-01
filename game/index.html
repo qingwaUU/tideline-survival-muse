@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tideline · A Lighthouse Survival Game</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="survival.js"></script>
+<script defer src="island-art.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<!-- Tideline: the whole island fits on one canvas; the HUD floats above it. -->
+<main id="shell">
+  <header>
+    <div class="brand"><span class="mark">◈</span><strong>TIDELINE</strong><span class="sub">LIGHTHOUSE SURVIVAL</span></div>
+    <div class="head-right"><span id="clock">DAY 01 / 15:00</span><button id="sound" aria-label="Toggle sound" aria-pressed="false" title="Toggle sound">SOUND OFF</button></div>
+  </header>
+
+  <section id="stage" aria-label="Playable island map">
+    <canvas id="map" width="1440" height="790" aria-label="The island of Cape Vesper"></canvas>
+    <div class="stage-ui">
+      <section class="card mission">
+        <div class="eyebrow">CAPE VESPER · FIELD LOG</div>
+        <h1 id="mission">Light the beacon.</h1>
+        <div id="tasks"></div>
+      </section>
+      <section class="card tide">
+        <div class="eyebrow">TIDE GAUGE</div>
+        <div class="tide-title"><strong id="tideName">Low tide</strong><span id="tideValue">0%</span></div>
+        <div class="meter"><i id="tideBar"></i></div>
+        <p id="tideHint">The western shoal is open.</p>
+      </section>
+      <div id="toast" aria-live="polite"></div>
+      <div id="prompt" aria-live="polite"></div>
+      <div id="overlay" hidden>
+        <section class="card result">
+          <div class="eyebrow" id="endTag"></div>
+          <h2 id="endTitle"></h2>
+          <p id="endText"></p>
+          <button id="restart">Play again <kbd>R</kbd></button>
+        </section>
+      </div>
+    </div>
+    <div class="compass" aria-hidden="true"><span>N</span></div>
+  </section>
+
+  <footer>
+    <div class="vitals">
+      <div class="vital"><span>HEALTH <b id="healthText">100</b></span><div class="meter"><i id="healthBar"></i></div></div>
+      <div class="vital"><span>HUNGER <b id="hungerText">100</b></span><div class="meter"><i id="hungerBar"></i></div></div>
+    </div>
+    <div class="inventory" aria-label="Inventory">
+      <div><span class="chip wood">▰</span> Wood <b id="invWood">0</b></div>
+      <div><span class="chip food">✦</span> Food <b id="invFood">0</b></div>
+      <div><span class="chip parts">◇</span> Parts <b id="invParts">0</b></div>
+    </div>
+    <div class="controls"><span><kbd>WASD</kbd> Move</span><span><kbd>E</kbd> Interact</span><span><kbd>F</kbd> Eat</span><span>Click to move</span></div>
+  </footer>
+</main>
+</body>
+</html>
